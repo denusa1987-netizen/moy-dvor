@@ -51,6 +51,51 @@
   .room{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden}
   .room .rico{font-size:34px}
   .room .rimg{width:100%;height:74px;background-size:contain;background-repeat:no-repeat;background-position:center;margin-bottom:-4px}
+  /* room viewer */
+  .roomview{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .stage{position:relative;aspect-ratio:1/1;background:#0d0b09;overflow:hidden}
+  .stage .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .2s}
+  .stage .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 42%,transparent,rgba(0,0,0,.35))}
+  .stage .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:40px;height:40px;border-radius:50%;
+    background:rgba(0,0,0,.5);border:1px solid var(--line);color:var(--gold);font-size:20px;display:flex;align-items:center;
+    justify-content:center;cursor:pointer;backdrop-filter:blur(4px)}
+  .stage .arrow.l{left:10px} .stage .arrow.r{right:10px}
+  .stage .rtag{position:absolute;top:12px;left:12px;z-index:4;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+    padding:6px 12px;border-radius:20px}
+  .stage .rtag b{font-size:14px} .stage .rtag span{font-size:11px;color:var(--muted);display:block}
+  .stage .rbadge{position:absolute;top:12px;right:12px;z-index:4;font-size:10px;background:var(--gold2);color:#1a1206;
+    padding:3px 9px;border-radius:20px;font-weight:800}
+  /* npcs living in the room */
+  .stage .npcs{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 12px}
+  .liveNpc{display:flex;flex-direction:column;align-items:center;animation:bob 3s ease-in-out infinite}
+  .liveNpc:nth-child(2){animation-delay:.6s}.liveNpc:nth-child(3){animation-delay:1.2s}.liveNpc:nth-child(4){animation-delay:1.8s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .liveNpc .bubble{font-size:10px;background:rgba(0,0,0,.7);color:var(--text);padding:3px 8px;border-radius:12px;
+    margin-bottom:4px;white-space:nowrap;border:1px solid var(--line)}
+  .liveNpc .av{font-size:32px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+  .stage .empty-note{position:absolute;left:0;right:0;bottom:16px;z-index:3;text-align:center;font-size:12px;color:var(--muted)}
+  @media(prefers-reduced-motion:reduce){.liveNpc{animation:none}}
+  /* room controls */
+  .roomctl{display:flex;align-items:center;gap:12px;padding:12px 14px}
+  .roomctl .info{flex:1}
+  .roomctl .lvl{font-size:12px;color:var(--muted)}
+  .roomctl .lbar{height:6px;background:#0d0b09;border:1px solid var(--line);border-radius:6px;margin-top:5px;overflow:hidden;max-width:150px}
+  .roomctl .lbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+  .roomctl .up{border:0;border-radius:11px;padding:11px 16px;font-weight:800;font-size:13px;white-space:nowrap;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;cursor:pointer}
+  .roomctl .up:disabled{background:var(--card2);color:var(--muted);border:1px solid var(--line);cursor:default}
+  .dots{display:flex;justify-content:center;gap:6px;padding:0 0 12px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer}
+  .dots i.on{background:var(--gold);width:18px;border-radius:4px}
+  /* family locator bar */
+  .fambar{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+  .fchip{flex:none;display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:6px 12px 6px 8px;cursor:pointer}
+  .fchip .f{font-size:18px}
+  .fchip .w{font-size:11px;line-height:1.2}
+  .fchip .w b{display:block;font-size:12px}
+  .fchip .w span{color:var(--muted)}
+  .fchip.here{border-color:var(--gold2)}
   .room .rname{font-weight:600;font-size:14px;margin-top:6px}
   .room .rlvl{font-size:11px;color:var(--muted);margin-top:2px}
   .room .rbtn{margin-top:10px;width:100%;border:0;border-radius:10px;padding:9px;font-weight:700;font-size:13px;
@@ -161,11 +206,9 @@
     <h2>Задания семьи</h2>
     <div id="quests"></div>
 
-    <h2>Семья</h2>
-    <div class="fam" id="fam"></div>
-
-    <h2>Квартира мечты</h2>
-    <div class="grid" id="rooms"></div>
+    <h2>Квартира</h2>
+    <div class="roomview" id="roomview"></div>
+    <div class="fambar" id="fambar"></div>
 
     <h2>Ваш двор</h2>
     <div class="yard" id="yard"></div>
@@ -221,12 +264,29 @@
   ];
   var MAXLVL = 5;
 
+  // Семья живёт в квартире: каждый ходит по своим комнатам и занят делом.
   var FAMILY = [
-    {face:'👨', name:'Папа'},
-    {face:'👩', name:'Мама'},
-    {face:'🧒', name:'Сын'},
-    {face:'🐕', name:'Пёс'}
+    {id:'dad', face:'👨', name:'Папа', spots:[
+      {room:'living', act:'смотрит телевизор'}, {room:'kitchen', act:'пьёт чай'},
+      {room:'balcony', act:'вышел на балкон'}, {room:'bed', act:'отдыхает'}]},
+    {id:'mom', face:'👩', name:'Мама', spots:[
+      {room:'kitchen', act:'готовит ужин'}, {room:'living', act:'читает книгу'},
+      {room:'kids', act:'играет с сыном'}, {room:'balcony', act:'поливает цветы'}]},
+    {id:'son', face:'🧒', name:'Сын', spots:[
+      {room:'kids', act:'играет'}, {room:'living', act:'смотрит мультики'},
+      {room:'kitchen', act:'делает уроки'}, {room:'bath', act:'умывается'}]},
+    {id:'dog', face:'🐕', name:'Пёс', spots:[
+      {room:'living', act:'спит на ковре'}, {room:'kids', act:'гоняет мяч'},
+      {room:'balcony', act:'нюхает воздух'}, {room:'kitchen', act:'ждёт еду'}]}
   ];
+  // где кто сейчас — детерминировано от дня (стабильно в течение дня, меняется каждый день)
+  function placement(){
+    return FAMILY.map(function(m,i){
+      var idx=(S.day*7 + i*13) % m.spots.length;
+      var s=m.spots[idx];
+      return {face:m.face, name:m.name, room:s.room, act:s.act};
+    });
+  }
 
   var EVENTS = [
     {ico:'🎂', t:'У сына <b>день рождения</b>. Семья счастлива, уют вырос!', comfort:2, coins:0},
@@ -261,7 +321,7 @@
 
   function fresh(){
     var lv={}; ROOMS.forEach(function(r){lv[r.id]=0});
-    return {day:1, coins:120, kp:0, lvl:lv, done:false, quests:[], refCount:0};
+    return {day:1, coins:120, kp:0, lvl:lv, done:false, quests:[], refCount:0, room:0};
   }
   function load(){
     try{
@@ -269,6 +329,10 @@
       if(!d||!d.lvl) return fresh();
       if(!d.quests) d.quests=[];       // migrate old saves
       if(d.refCount==null) d.refCount=0;
+      if(d.room==null) d.room=0;
+      if(!d.lvl||typeof d.lvl!=='object') d.lvl={};
+      ROOMS.forEach(function(r){ if(typeof d.lvl[r.id]!=='number') d.lvl[r.id]=0; }); // fill missing rooms
+      d.room=Math.max(0,Math.min(ROOMS.length-1, d.room|0));
       return d;
     }catch(e){ return fresh(); }
   }
@@ -349,35 +413,70 @@
     var rd=document.getElementById('realDisc');
     if(rd) rd.textContent = 'Скидка: '+fmt(disc)+' ₽ — примерь ремонт →';
 
-    // family mood by comfort
-    var mood = comfort()>=30?['Счастливы','var(--green)']:comfort()>=12?['Довольны','var(--gold)']:['Скучают','var(--muted)'];
-    var famEl=document.getElementById('fam'); famEl.innerHTML='';
-    FAMILY.forEach(function(m){
-      var d=document.createElement('div'); d.className='npc';
-      d.innerHTML='<div class="face">'+m.face+'</div><div class="nm">'+m.name+
-        '</div><div class="mood" style="color:'+mood[1]+'">'+mood[0]+'</div>';
-      famEl.appendChild(d);
-    });
-
-    var g=document.getElementById('rooms'); g.innerHTML='';
-    ROOMS.forEach(function(r){
-      var lv=S.lvl[r.id], isMax=lv>=MAXLVL, cost=upCost(r);
-      var el=document.createElement('div'); el.className='room'+(isMax?' max':'');
-      el.innerHTML=
-        (isMax?'<span class="badge">MAX</span>':'')+
-        (r.img?'<div class="rico rimg" style="background-image:url('+r.img+')"></div>':'<div class="rico">'+r.ico+'</div>')+
-        '<div class="rname">'+r.name+'</div>'+
-        '<div class="rlvl">Уровень '+lv+'/'+MAXLVL+' · +'+r.comfort+' уют</div>'+
-        '<button class="rbtn" data-id="'+r.id+'" '+((isMax||S.coins<cost)?'disabled':'')+'>'+
-          (isMax?'Готово':'🪙 '+fmt(cost)+' улучшить')+'</button>';
-      g.appendChild(el);
-    });
-    g.querySelectorAll('.rbtn').forEach(function(b){
-      b.addEventListener('click',function(){ upgrade(this.dataset.id); });
-    });
-
+    renderRoom();
+    renderFamBar();
     renderQuests();
     renderYard();
+  }
+
+  function mood(){
+    var c=comfort();
+    return c>=30?['Счастливы','var(--green)']:c>=12?['Довольны','var(--gold)']:['Скучают','var(--muted)'];
+  }
+
+  function switchRoom(delta){
+    S.room=(S.room+delta+ROOMS.length)%ROOMS.length;
+    haptic('light'); save(); renderRoom(); renderFamBar();
+  }
+  function gotoRoom(id){
+    var i=ROOMS.findIndex(function(r){return r.id===id});
+    if(i>=0){ S.room=i; haptic('light'); save(); renderRoom(); renderFamBar(); }
+  }
+
+  function renderRoom(){
+    var r=ROOMS[S.room], lv=S.lvl[r.id], isMax=lv>=MAXLVL, cost=upCost(r);
+    var here=placement().filter(function(p){return p.room===r.id;});
+    var npcHtml = here.length
+      ? '<div class="npcs">'+here.map(function(p){
+          return '<div class="liveNpc"><div class="bubble">'+p.act+'</div><div class="av">'+p.face+'</div></div>';
+        }).join('')+'</div>'
+      : '<div class="empty-note">Здесь сейчас никого нет</div>';
+    var el=document.getElementById('roomview');
+    el.innerHTML=
+      '<div class="stage">'+
+        (r.img?'<div class="bg" style="background-image:url('+r.img+')"></div>':'')+
+        '<div class="glow"></div>'+
+        '<div class="rtag"><b>'+r.ico+' '+r.name+'</b><span>+'+r.comfort+' уюта за уровень</span></div>'+
+        (isMax?'<div class="rbadge">MAX</div>':'')+
+        '<div class="arrow l" id="roomPrev">‹</div><div class="arrow r" id="roomNext">›</div>'+
+        npcHtml+
+      '</div>'+
+      '<div class="roomctl"><div class="info"><div class="lvl">Уровень '+lv+' / '+MAXLVL+'</div>'+
+        '<div class="lbar"><i style="width:'+(lv/MAXLVL*100)+'%"></i></div></div>'+
+        '<button class="up" id="roomUp" '+((isMax||S.coins<cost)?'disabled':'')+'>'+
+          (isMax?'Готово ✓':'🪙 '+fmt(cost)+' · улучшить')+'</button></div>'+
+      '<div class="dots" id="roomDots">'+ROOMS.map(function(_,i){return '<i class="'+(i===S.room?'on':'')+'" data-i="'+i+'"></i>';}).join('')+'</div>';
+    document.getElementById('roomPrev').onclick=function(){switchRoom(-1);};
+    document.getElementById('roomNext').onclick=function(){switchRoom(1);};
+    var up=document.getElementById('roomUp'); up.onclick=function(){upgrade(r.id);};
+    el.querySelectorAll('#roomDots i').forEach(function(d){
+      d.onclick=function(){ S.room=+this.dataset.i; save(); renderRoom(); renderFamBar(); };
+    });
+  }
+
+  function renderFamBar(){
+    var el=document.getElementById('fambar'); if(!el) return;
+    var mo=mood(), here=placement();
+    el.innerHTML=here.map(function(p){
+      var rm=ROOMS.find(function(r){return r.id===p.room;});
+      var isHere=rm && ROOMS[S.room].id===p.room;
+      return '<div class="fchip'+(isHere?' here':'')+'" data-room="'+p.room+'">'+
+        '<span class="f">'+p.face+'</span><span class="w"><b>'+p.name+'</b>'+
+        '<span>'+(rm?rm.name:'')+' · '+mo[0].toLowerCase()+'</span></span></div>';
+    }).join('');
+    el.querySelectorAll('.fchip').forEach(function(c){
+      c.onclick=function(){ gotoRoom(this.dataset.room); };
+    });
   }
 
   function upgrade(id){
@@ -477,6 +576,9 @@
         if(!d) return;
         if(d.state && d.state.lvl && (d.state.kp||0) >= (S.kp||0)){
           S=d.state; if(!S.quests) S.quests=[];   // server wins if more progress
+          if(S.room==null) S.room=0;
+          ROOMS.forEach(function(r){ if(typeof S.lvl[r.id]!=='number') S.lvl[r.id]=0; });
+          S.room=Math.max(0,Math.min(ROOMS.length-1, S.room|0));
         }
         if(typeof d.refCount==='number') S.refCount=d.refCount;  // соседи с сервера
         save(); render(); updateDayBtn();
