@@ -1,0 +1,7 @@
+**/node_modules
+**/.env
+**/data.json
+**/*.log
+cloudflared.exe
+.tunnel_url
+*.template.html

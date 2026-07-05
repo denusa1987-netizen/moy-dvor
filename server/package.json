@@ -1,0 +1,17 @@
+{
+  "name": "moy-dvor-server",
+  "version": "0.1.0",
+  "description": "Backend + Telegram bot for Moy Dvor mini app",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "bot": "node bot.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@higgsfield/client": "^0.2.1",
+    "express": "^4.19.2",
+    "grammy": "^1.30.0"
+  }
+}

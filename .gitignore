@@ -1,0 +1,25 @@
+# secrets — NEVER commit
+.env
+**/.env
+.git-credentials
+
+# deps / runtime
+node_modules/
+**/node_modules/
+server/data.json
+*.log
+**/*.log
+.tunnel_url
+
+# local tooling / build junk
+cloudflared.exe
+.repo_assets/
+*.template.html
+
+# local-only / unused big assets
+.claude/
+server/test_hf.mjs
+assets/real/base_chernovaya.png
+assets/real/remont_scandi.png
+assets/real/remont_warm.png
+assets/real/web_modern.jpg

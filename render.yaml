@@ -1,0 +1,24 @@
+# Render.com blueprint — one-click deploy. Push this repo to GitHub, then
+# Render Dashboard -> New -> Blueprint -> pick the repo. Fill env vars when asked.
+services:
+  - type: web
+    name: moy-dvor
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/stats
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: BOT_TOKEN            # @BotFather token — set in dashboard (secret)
+        sync: false
+      - key: WEBAPP_URL           # https://<this-service>.onrender.com/index.html
+        sync: false
+      - key: HIGGSFIELD_API_KEY   # optional: real hero-render
+        sync: false
+      - key: HIGGSFIELD_API_SECRET
+        sync: false
+      - key: HF_MODEL
+        value: reve/edit
+      - key: HF_BASE_IMAGE_URL
+        sync: false

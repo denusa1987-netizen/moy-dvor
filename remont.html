@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Мой Двор — режим «Реальная квартира»</title>
+<style>
+  :root{
+    --bg:#0f0e0d; --card:#1a1815; --card2:#221d17; --line:#2c2822; --text:#f2ece0; --muted:#a99a83;
+    --gold:#e5b567; --gold2:#c9973f; --green:#79c47a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1c1712,#0f0e0d 60%);
+    color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    max-width:560px;margin:0 auto;padding:16px 16px 60px;min-height:100vh}
+  .top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
+  .top .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .top .badge{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:20px}
+  .h{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:16px 0 4px;text-wrap:balance}
+  .sub{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0 0 14px}
+  .unit{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;margin-bottom:16px;align-items:center}
+  .unit .k{font-size:11px;color:var(--muted)}
+  .unit .v{font-weight:700;font-size:14px}
+  .unit .col{flex:1;min-width:0}
+  .unit .disc{text-align:right}
+  .unit .disc b{color:var(--gold);font-size:16px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px;font-weight:700}
+  /* catalog grid */
+  .cat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .style{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s}
+  .style:active{transform:scale(.98)}
+  .style .im{width:100%;aspect-ratio:3/2;background-size:cover;background-position:center;background-color:#000}
+  .style .cap{padding:10px 12px}
+  .style .cap .n{font-weight:700;font-size:14px}
+  .style .cap .t{font-size:11px;color:var(--muted);margin-top:1px}
+  .style .cap .pick{font-size:12px;color:var(--gold);font-weight:700;margin-top:6px}
+  /* detail */
+  .hidden{display:none}
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;
+    background:none;border:0;cursor:pointer;padding:0;margin-bottom:12px;font-weight:600}
+  .ba{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    aspect-ratio:3/2;user-select:none;touch-action:none;background:#000}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .ba .after{clip-path:inset(0 0 0 var(--split,50%))}
+  .ba .lbl{position:absolute;top:10px;font-size:11px;font-weight:700;letter-spacing:.04em;
+    background:rgba(0,0,0,.6);padding:4px 9px;border-radius:20px;backdrop-filter:blur(4px)}
+  .ba .lbl.l{left:10px;color:var(--muted)} .ba .lbl.r{right:10px;color:var(--gold)}
+  .ba .handle{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:var(--gold);
+    transform:translateX(-1px);box-shadow:0 0 12px rgba(229,181,103,.6)}
+  .ba .grip{position:absolute;top:50%;left:var(--split,50%);transform:translate(-50%,-50%);
+    width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1a1206;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:8px 0 0}
+  .dname{font-size:19px;font-weight:800;margin:16px 0 2px}
+  .dtag{color:var(--muted);font-size:13px;margin:0 0 14px}
+  /* hero render */
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+  .hero .ht{font-weight:700;font-size:15px}
+  .hero .hs{font-size:12px;color:var(--muted);margin:4px 0 12px;line-height:1.45}
+  .genbtn{width:100%;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:15px;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;cursor:pointer}
+  .spin{display:none;text-align:center;padding:16px 0;color:var(--muted);font-size:13px}
+  .spin.on{display:block}
+  .spin .bar{height:6px;background:#0f0d0b;border-radius:6px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+  .spin .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));animation:load 2.4s ease forwards}
+  @keyframes load{to{width:100%}}
+  .result{display:none;margin-top:12px}
+  .result.on{display:block}
+  .result img{width:100%;border-radius:12px;border:1px solid var(--gold2)}
+  .cta{margin-top:12px;width:100%;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:15px;
+    background:linear-gradient(135deg,var(--green),#5aa85f);color:#0d1a0d;cursor:pointer}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px;
+    font-size:12.5px;color:var(--muted);line-height:1.5}
+  .note b{color:var(--text)}
+</style>
+</head>
+<body>
+  <div class="top"><span class="dot"></span> Мой Двор <span class="badge">режим «Реальная квартира»</span></div>
+
+  <div class="unit">
+    <div class="col"><div class="k">квартира (демо на реальном фото)</div><div class="v">ЖК «Новый Бульвар 3» · кв. 42</div></div>
+    <div class="col disc"><div class="k">твоя скидка</div><div class="v"><b id="discVal">0 ₽</b></div></div>
+  </div>
+
+  <!-- SCREEN A: catalog -->
+  <div id="screenA">
+    <div class="h">Выбери ремонт своей квартиры</div>
+    <p class="sub">Это одна настоящая комната. Выбери стиль — увидишь, какой она станет. Копишь скидку на эту самую квартиру.</p>
+    <h2>Каталог стилей</h2>
+    <div class="cat" id="catGrid"></div>
+  </div>
+
+  <!-- SCREEN B: detail -->
+  <div id="screenB" class="hidden">
+    <button class="back" onclick="showCatalog()">‹ назад к стилям</button>
+    <div class="ba" id="ba">
+      <img class="before" src="assets/real/web_empty.jpg" alt="как есть" />
+      <img class="after" id="afterImg" src="" alt="ремонт" />
+      <div class="lbl l">Как есть</div>
+      <div class="lbl r" id="afterLbl"></div>
+      <div class="handle"></div>
+      <div class="grip">⟺</div>
+    </div>
+    <p class="hint">← тяни: слева как есть, справа твой ремонт →</p>
+    <div class="dname" id="dName"></div>
+    <p class="dtag" id="dTag"></p>
+
+    <div class="hero">
+      <div class="ht">🏡 Собрать мою квартиру</div>
+      <div class="hs">Персональный фотореалистичный рендер именно твоей квартиры в этом стиле. В проде — 1 генерация на игрока (актив продаж застройщику), не на каждый тап.</div>
+      <button class="genbtn" id="genBtn" onclick="genHero()">Сгенерировать мой рендер</button>
+      <div class="spin" id="spin">Рендерим твою квартиру…<div class="bar"><i></i></div></div>
+      <div class="result" id="result">
+        <img id="resImg" src="" alt="твой рендер" />
+        <button class="cta" onclick="book()">🔑 Забронировать со скидкой</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Экономика:</b> база квартиры и каталог стилей генерятся <b>один раз на ЖК</b> и кэшируются — игрок выбирает из готового (ноль генераций на тап). Персональный геро-рендер — <b>1 на горячего игрока</b>, и он же готовый актив продаж застройщику.
+  </div>
+
+<script>
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if(tg){try{tg.expand();tg.ready();}catch(e){}}
+  var INIT_DATA=(tg&&tg.initData)||'';
+  var UID=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.id)||'dev';
+  function apiHeaders(){return {'Content-Type':'application/json','X-Init-Data':INIT_DATA};}
+
+  var GOAL=150000;
+  var STYLES=[
+    {id:'scandi',  name:'Скандинавский', tag:'светлый, дерево, уют',    img:'assets/real/web_remont_scandi.png'},
+    {id:'loft',    name:'Лофт',          tag:'кирпич, кожа, Эдисон',    img:'assets/real/web_remont_loft.png'},
+    {id:'minimal', name:'Минимализм',    tag:'бело, чисто, воздушно',   img:'assets/real/web_remont_minimal.png'},
+    {id:'classic', name:'Тёплая классика',tag:'молдинги, орех, люстра', img:'assets/real/web_remont_classic.png'}
+  ];
+
+  function fmt(n){return Math.round(n).toLocaleString('ru-RU')}
+
+  // discount from the cartoon game progress (same-origin localStorage)
+  function discount(){
+    try{ var s=JSON.parse(localStorage.getItem('moydvor')); return Math.min(GOAL, (s&&s.kp)||0); }
+    catch(e){ return 0; }
+  }
+  document.getElementById('discVal').textContent = fmt(discount())+' ₽';
+
+  var catGrid=document.getElementById('catGrid');
+  STYLES.forEach(function(s){
+    var el=document.createElement('div'); el.className='style';
+    el.innerHTML='<div class="im" style="background-image:url(\''+s.img+'\')"></div>'+
+      '<div class="cap"><div class="n">'+s.name+'</div><div class="t">'+s.tag+'</div>'+
+      '<div class="pick">Примерить →</div></div>';
+    el.addEventListener('click',function(){ openStyle(s); });
+    catGrid.appendChild(el);
+  });
+
+  var current=null;
+  function openStyle(s){
+    current=s;
+    document.getElementById('afterImg').src=s.img;
+    document.getElementById('afterLbl').textContent=s.name;
+    document.getElementById('dName').textContent=s.name;
+    document.getElementById('dTag').textContent='Твоя квартира в стиле «'+s.name.toLowerCase()+'» ('+s.tag+')';
+    document.getElementById('resImg').src=s.img;
+    // reset hero state
+    document.getElementById('genBtn').style.display='';
+    document.getElementById('spin').classList.remove('on');
+    document.getElementById('result').classList.remove('on');
+    document.getElementById('screenA').classList.add('hidden');
+    document.getElementById('screenB').classList.remove('hidden');
+    document.getElementById('ba').style.setProperty('--split','50%');
+    window.scrollTo(0,0);
+    if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('light')}catch(e){}}
+  }
+  function showCatalog(){
+    document.getElementById('screenB').classList.add('hidden');
+    document.getElementById('screenA').classList.remove('hidden');
+    window.scrollTo(0,0);
+  }
+
+  // before/after slider
+  var ba=document.getElementById('ba');
+  function setSplit(x){var r=ba.getBoundingClientRect();var p=Math.max(0,Math.min(100,(x-r.left)/r.width*100));ba.style.setProperty('--split',p+'%');}
+  var drag=false;
+  ba.addEventListener('pointerdown',function(e){drag=true;setSplit(e.clientX);ba.setPointerCapture(e.pointerId)});
+  ba.addEventListener('pointermove',function(e){if(drag)setSplit(e.clientX)});
+  ba.addEventListener('pointerup',function(){drag=false});
+
+  // hero render: ask backend (1 real gen per player in prod). Offline -> cached style.
+  function finishHero(url){
+    var sp=document.getElementById('spin'); sp.classList.remove('on');
+    if(url) document.getElementById('resImg').src=url;
+    document.getElementById('result').classList.add('on');
+    if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}}
+  }
+  function genHero(){
+    if(!current) return;
+    document.getElementById('genBtn').style.display='none';
+    var sp=document.getElementById('spin'); sp.classList.add('on');
+    if(tg&&tg.HapticFeedback){try{tg.HapticFeedback.impactOccurred('medium')}catch(e){}}
+    var started=Date.now();
+    fetch('/api/render?uid='+encodeURIComponent(UID),{method:'POST',headers:apiHeaders(),
+      body:JSON.stringify({styleId:current.id,uid:UID,initData:INIT_DATA})})
+      .then(function(r){return r.json()})
+      .then(function(d){
+        var url=(d&&d.imageUrl)?d.imageUrl:current.img;
+        // keep spinner visible at least 1.2s so it doesn't flash
+        var wait=Math.max(0,1200-(Date.now()-started));
+        setTimeout(function(){finishHero(url)},wait);
+      })
+      .catch(function(){ setTimeout(function(){finishHero(current.img)},1200); }); // offline fallback
+  }
+  function book(){
+    var msg='Демо: заявка на бронь кв. 42 (стиль «'+(current?current.name:'')+'»), скидка '+fmt(discount())+' ₽ — уходит в отдел продаж застройщика.';
+    if(tg&&tg.showAlert){try{tg.showAlert(msg);return;}catch(e){}}
+    alert(msg);
+  }
+</script>
+</body>
+</html>

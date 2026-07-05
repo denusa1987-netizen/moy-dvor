@@ -1,0 +1,210 @@
+<title>Мой Двор × АльфастройИнвест — пилот</title>
+<style>
+  :root{
+    --ink:#252525; --ink2:#3a3a3a; --slate:#6b6b6b; --mute:#9a9a9a;
+    --paper:#f7f6f4; --card:#ffffff; --line:#e6e3de;
+    --red:#dd181e; --red-dk:#b01217; --red-bg:#fdecec; --red-soft:#f6c9cb;
+    --green:#2f8a4e; --green-bg:#e7f2ea;
+    --maxw:940px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased}
+  .page{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;font-weight:900;text-wrap:balance}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--red);font-weight:800;margin:0 0 18px}
+  h3{font-size:19px;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
+  p{margin:0 0 12px}
+  .lead{font-size:clamp(17px,2.4vw,21px);color:var(--ink2);line-height:1.5}
+  .small{font-size:13px;color:var(--slate)}
+  header{border-bottom:3px solid var(--red);background:var(--card)}
+  .htop{display:flex;justify-content:space-between;align-items:center;padding:16px 0;flex-wrap:wrap;gap:8px}
+  .logos{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:-.01em}
+  .logos .mk{width:26px;height:26px;border-radius:7px;background:var(--ink);position:relative;flex:none}
+  .logos .mk:after{content:"";position:absolute;inset:7px 7px auto 7px;height:7px;border-radius:2px;background:var(--red)}
+  .logos .x{color:var(--mute);font-weight:400}
+  .logos .asi{color:var(--red);font-weight:900;letter-spacing:.02em}
+  .tag{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--slate);border:1px solid var(--line);padding:5px 10px;border-radius:20px}
+  .hero{padding:52px 0 40px}
+  .hero .ey{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--red);font-weight:800;margin-bottom:18px}
+  .hero .sub{max-width:660px;margin-top:20px}
+  .heroline{color:var(--red)}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .step .n{font-size:15px;color:var(--red);font-weight:800;width:30px;height:30px;border:1px solid var(--red-soft);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:var(--red-bg)}
+  .band{background:var(--ink);color:#f2eee6;border-radius:18px;padding:34px;margin-top:8px}
+  .band h2{color:#ffb3b5}
+  .band .huge{font-size:clamp(28px,5.5vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#fff;text-wrap:balance}
+  .band .green{color:#8fd8a4}
+  .tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+  .tbl th,.tbl td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+  .tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);font-weight:700}
+  .tbl td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .tbl tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-weight:800;font-size:16px}
+  .tbl tr.total td.num{color:var(--red)}
+  .cap{font-size:12px;color:var(--mute);margin-top:10px}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+  .pill.cold{background:#eef1f3;color:var(--slate)}
+  .pill.warm{background:var(--red-bg);color:var(--red)}
+  .pill.hot{background:var(--green-bg);color:var(--green)}
+  .funnel{display:flex;flex-direction:column;gap:8px}
+  .fr{display:flex;align-items:center;gap:14px}
+  .fbar{height:38px;border-radius:8px;background:linear-gradient(90deg,var(--red),#e86a6e);
+    display:flex;align-items:center;padding:0 14px;color:#fff;font-weight:700;font-size:14px;min-width:80px;white-space:nowrap}
+  .fr .val{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+  .cta{background:var(--red-bg);border:1px solid var(--red-soft);border-radius:18px;padding:34px;text-align:center}
+  .cta h3{font-size:24px;letter-spacing:-.01em}
+  .btn{display:inline-block;margin-top:8px;background:var(--red);color:#fff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:800;font-size:15px}
+  footer{padding:30px 0 50px;color:var(--mute);font-size:12px;text-align:center}
+  ul.clean{margin:6px 0 0;padding-left:18px}
+  ul.clean li{margin-bottom:6px}
+  .kv{display:flex;gap:8px;font-size:13px;color:var(--slate);flex-wrap:wrap}
+  .kv b{color:var(--ink)}
+</style>
+
+<header>
+  <div class="page htop">
+    <div class="logos"><span class="mk"></span> Мой Двор <span class="x">×</span> <span class="asi">АЛЬФАСТРОЙИНВЕСТ</span></div>
+    <div class="tag">Предложение о пилоте · Абакан</div>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="ey">Telegram-игра → сделки в вашем ЖК</div>
+    <h1>Покупатель, который <span class="heroline">три месяца копил</span> именно на квартиру в «Новом Бульваре»</h1>
+    <p class="lead sub">«Мой Двор» — казуальный симулятор в Telegram. Житель Абакана обустраивает дом мечты, растит семью и копит внутриигровую скидку. Дошёл до цели — получает <b>сертификат на реальную квартиру в вашем ЖК</b>. Вы платите только за состоявшуюся сделку — как за приведённого клиента по вашей партнёрской программе, только автоматически и в потоке.</p>
+  </div>
+
+  <section>
+    <h2>Почему это ваш инструмент</h2>
+    <div class="grid2">
+      <div>
+        <p class="lead" style="color:var(--ink)">У вас уже есть кешбэк, рассрочка и партнёрка 25 000 ₽ за клиента.</p>
+        <p class="small">«Мой Двор» — цифровое продолжение той же логики: программа лояльности, а не лотерея. Игровая скидка — это ваш маркетинговый бюджет, который срабатывает только при покупке. Никакого юридического нового зверя: тот же механизм скидки/кешбэка, что вы уже применяете, просто с воронкой вовлечения на 3 месяца вперёд.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--slate);font-size:15px;text-transform:uppercase;letter-spacing:.06em">Контекст / таргет сейчас</h3>
+        <div style="font-size:40px;font-weight:900;color:var(--ink);margin:6px 0 2px">100–300 тыс ₽</div>
+        <p class="small" style="margin:0">расход на одну продажу — <b>списывается всегда</b>, даже без сделки</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как это работает</h2>
+    <div class="grid3">
+      <div class="card step">
+        <div class="n">1</div>
+        <h3>Играет</h3>
+        <p class="small">Обустраивает виртуальную квартиру, заселяет семью. Заходит каждый день ради событий. Средний цикл — ~80 дней вовлечения.</p>
+      </div>
+      <div class="card step">
+        <div class="n">2</div>
+        <h3>Копит скидку</h3>
+        <p class="small">«Ключевой баланс» привязан к вашему ЖК и капается до потолка, который задаёте вы (в примере — 150 000 ₽).</p>
+      </div>
+      <div class="card step">
+        <div class="n">3</div>
+        <h3>Идёт в отдел продаж</h3>
+        <p class="small">Достиг цели — сертификат уходит в ваш Битрикс24 как горячий лид на стадию «Встреча». Верифицированный житель Абакана, готовый покупать.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="band">
+      <h2>Ключевое условие</h2>
+      <div class="huge">Скидку и комиссию вы платите <span class="green">только когда сделка закрылась.</span> Нет продажи — нет расхода. Ваш риск ≈ 0.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Экономика одной сделки · ЖК «Новый Бульвар 3»</h2>
+    <p class="small" style="max-width:600px">Реальные данные вашей шахматки Profitbase: Тихонова 3, сдача I кв. 2027, 240 квартир, старт от 3 419 550 ₽. Берём студию по нижней планке.</p>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <tr><th>Статья</th><th style="text-align:right">Сумма</th></tr>
+        <tr><td>Чек квартиры (от)</td><td class="num">3 419 550 ₽</td></tr>
+        <tr><td>Валовая маржа (~22%)</td><td class="num">~752 000 ₽</td></tr>
+        <tr><td>Игровая скидка покупателю <span class="small">(из маржи, при сделке)</span></td><td class="num">−150 000 ₽</td></tr>
+        <tr><td>Комиссия платформы <span class="small">(за закрытую сделку)</span></td><td class="num">−50 000 ₽</td></tr>
+        <tr class="total"><td>Маржа после привлечения</td><td class="num">~552 000 ₽</td></tr>
+      </table>
+    </div>
+    <p class="cap">Расход на привлечение — 200 000 ₽, и только по факту продажи. Для сравнения: партнёрка 25 000 ₽ приводит одного клиента разово; «Мой Двор» строит поток вовлечённых и удерживает их 3 месяца до покупки.</p>
+  </section>
+
+  <section>
+    <h2>Качество лида против ваших текущих каналов</h2>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <tr><th>Канал</th><th>Когда платите</th><th>Лид</th></tr>
+        <tr><td>Контекст / таргет (Instagram, VK)</td><td>всегда, за клики</td><td><span class="pill cold">холодный</span></td></tr>
+        <tr><td>Партнёрка 25 000 ₽ / агрегаторы</td><td>за клиента / лид</td><td><span class="pill warm">тёплый</span></td></tr>
+        <tr><td><b>Мой Двор</b></td><td>только за сделку</td><td><span class="pill hot">горячий · играл 3 мес</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Воронка · на 10 000 установок</h2>
+    <div class="grid2" style="align-items:center">
+      <div class="funnel">
+        <div class="fr"><div class="fbar" style="width:100%">Установки</div><span class="val">10 000</span></div>
+        <div class="fr"><div class="fbar" style="width:70%">Активны на 7-й день</div><span class="val">2 500</span></div>
+        <div class="fr"><div class="fbar" style="width:40%">Дошли до сертификата</div><span class="val">300</span></div>
+        <div class="fr"><div class="fbar" style="width:26%">Визит / звонок в ОП</div><span class="val">120</span></div>
+        <div class="fr"><div class="fbar" style="width:16%;background:var(--green)">Сделка (ДДУ)</div><span class="val">~10</span></div>
+      </div>
+      <div>
+        <p class="lead" style="color:var(--ink)">~10 сделок с каждых 10 000 установок.</p>
+        <p class="small">Абакан + Хакасия — компактный рынок, вирусный TG-трафик дешёвый: «приведи друга — обоим бонус к скидке». У вас уже активен канал <b>t.me/alfastroy_invest</b> — стартовая аудитория есть.</p>
+        <p class="cap">Цифры иллюстративные, калибруются на пилоте.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Пилот: кто что делает</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="font-size:15px">От «АльфастройИнвест»</h3>
+        <ul class="clean small">
+          <li>Один ЖК под пилот («Новый Бульвар 3» или «На Трудовой») и потолок скидки на квартиру.</li>
+          <li>Договор: сертификат = скидка застройщика по программе лояльности (как ваш кешбэк).</li>
+          <li>Приём сертификатов в Битрикс24 (стадия «Встреча») + менеджер на входящие.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px">С нашей стороны</h3>
+        <ul class="clean small">
+          <li>Запуск и продвижение мини-приложения в Telegram.</li>
+          <li>Верификация игроков (реальный человек, Абакан/Хакасия, интерес).</li>
+          <li>Передача горячих сертификатов и аналитика воронки под ваш отдел продаж.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-top:0">
+    <div class="cta">
+      <h2 style="color:var(--red)">Пилот</h2>
+      <h3>Запустим в одном вашем ЖК за 4–6 недель</h3>
+      <p class="small" style="max-width:480px;margin:6px auto 0">Ограниченный фонд скидок, полная воронка, отчёт под ваш Битрикс24. Платите только за сделки.</p>
+      <a class="btn" href="tel:+73902212141">Обсудить — ОП +7 (3902) 21-21-41</a>
+      <div class="kv" style="justify-content:center;margin-top:16px">
+        <span>alfastroy19.ru</span><span>·</span><span>t.me/alfastroy_invest</span><span>·</span><span>Абакан, ул. Пушкина 165</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="page">Мой Двор × АльфастройИнвест · демо-концепт · цифры иллюстративны, требуют калибровки на пилоте · данные ЖК — из шахматки Profitbase на 03.07.2026</footer>

@@ -1,0 +1,221 @@
+<title>Мой Двор — партнёрство для застройщиков</title>
+<style>
+  :root{
+    --ink:#161c24; --ink2:#2c3742; --slate:#5c6b78; --mute:#8a97a2;
+    --paper:#f6f4ef; --card:#ffffff; --line:#e3ddd2;
+    --gold:#b1802f; --gold-soft:#e8d9b8; --gold-bg:#f3ead6;
+    --green:#3f7d54; --green-bg:#e7f0e8;
+    --maxw:940px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased}
+  .page{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  /* type scale */
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;
+     font-weight:800;text-wrap:balance}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);
+     font-weight:700;margin:0 0 18px}
+  h3{font-size:19px;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
+  p{margin:0 0 12px}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  .lead{font-size:clamp(17px,2.4vw,21px);color:var(--ink2);line-height:1.5}
+  .small{font-size:13px;color:var(--slate)}
+  /* header */
+  header{border-bottom:1px solid var(--line);background:var(--card)}
+  .htop{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+  .logo .mk{width:26px;height:26px;border-radius:7px;background:var(--ink);position:relative;flex:none}
+  .logo .mk:after{content:"";position:absolute;inset:7px 7px auto 7px;height:7px;border-radius:2px;background:var(--gold)}
+  .tag{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--slate);
+    border:1px solid var(--line);padding:5px 10px;border-radius:20px}
+  /* hero */
+  .hero{padding:56px 0 44px}
+  .hero .ey{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:18px}
+  .hero .sub{max-width:640px;margin-top:20px}
+  .heroline{color:var(--gold)}
+  /* section rhythm */
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}}
+  /* cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .step .n{font-family:Georgia,serif;font-size:15px;color:var(--gold);font-weight:700;
+    width:30px;height:30px;border:1px solid var(--gold-soft);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:var(--gold-bg)}
+  /* highlight band */
+  .band{background:var(--ink);color:#f2eee6;border-radius:18px;padding:34px;margin-top:8px}
+  .band h2{color:var(--gold-soft)}
+  .band .huge{font-family:Georgia,serif;font-size:clamp(30px,6vw,46px);font-weight:700;
+    letter-spacing:-.02em;line-height:1.1;color:#fff;text-wrap:balance}
+  .band .green{color:#9ed3ab}
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+  .tbl th,.tbl td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line)}
+  .tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate);font-weight:700}
+  .tbl td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .tbl tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-weight:800;font-size:16px}
+  .tbl tr.total td.num{color:var(--gold)}
+  .cap{font-size:12px;color:var(--mute);margin-top:10px}
+  /* compare pills */
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+  .pill.cold{background:#eef1f3;color:var(--slate)}
+  .pill.warm{background:var(--gold-bg);color:var(--gold)}
+  .pill.hot{background:var(--green-bg);color:var(--green)}
+  /* funnel */
+  .funnel{display:flex;flex-direction:column;gap:8px}
+  .fr{display:flex;align-items:center;gap:14px}
+  .fbar{height:38px;border-radius:8px;background:linear-gradient(90deg,var(--gold),#d8b877);
+    display:flex;align-items:center;padding:0 14px;color:#fff;font-weight:700;font-size:14px;
+    min-width:70px;white-space:nowrap}
+  .fr .lab{font-size:13px;color:var(--ink2);flex:1}
+  .fr .val{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+  /* cta */
+  .cta{background:var(--gold-bg);border:1px solid var(--gold-soft);border-radius:18px;padding:34px;text-align:center}
+  .cta h3{font-size:24px;letter-spacing:-.01em}
+  .btn{display:inline-block;margin-top:8px;background:var(--ink);color:#fff;text-decoration:none;
+    padding:14px 26px;border-radius:10px;font-weight:700;font-size:15px}
+  footer{padding:30px 0 50px;color:var(--mute);font-size:12px;text-align:center}
+  ul.clean{margin:6px 0 0;padding-left:18px}
+  ul.clean li{margin-bottom:6px}
+</style>
+
+<header>
+  <div class="page htop">
+    <div class="logo"><span class="mk"></span> Мой Двор</div>
+    <div class="tag">Партнёрство · для застройщиков</div>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="ey">Telegram-игра → живые сделки</div>
+    <h1>Покупатель, который <span class="heroline">три месяца копил</span> именно на вашу квартиру</h1>
+    <p class="lead sub">«Мой Двор» — казуальный симулятор в Telegram. Игрок обустраивает дом мечты, растит семью и копит внутриигровую скидку. Дошёл до цели — получает <b>реальный сертификат на квартиру в вашем ЖК</b>. Вы платите только за состоявшуюся сделку.</p>
+  </div>
+
+  <section>
+    <h2>Проблема</h2>
+    <div class="grid2">
+      <div>
+        <p class="lead" style="color:var(--ink)">Вы платите за клики и холодные лиды, а не за покупателей.</p>
+        <p class="small">Контекст и таргет сжигают 100–300 тыс ₽ на одну продажу — вне зависимости от результата. Лиды с агрегаторов холодные: человек «просто смотрит». Конверсия в сделку низкая, а бюджет уходит всегда.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--slate);font-size:15px;text-transform:uppercase;letter-spacing:.06em">Классический канал</h3>
+        <div class="huge serif" style="font-size:40px;color:var(--ink);margin:6px 0 2px">100–300 тыс ₽</div>
+        <p class="small" style="margin:0">расход на одну продажу — <b>платится всегда</b>, даже без сделки</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как это работает</h2>
+    <div class="grid3">
+      <div class="card step">
+        <div class="n serif">1</div>
+        <h3>Играет</h3>
+        <p class="small">Обустраивает виртуальную квартиру, заселяет семью. Заходит каждый день ради событий — свадьба, ребёнок, ремонт. Средний цикл — ~80 дней.</p>
+      </div>
+      <div class="card step">
+        <div class="n serif">2</div>
+        <h3>Копит скидку</h3>
+        <p class="small">Чем уютнее дом — тем быстрее растёт «Ключевой баланс». Он привязан к вашему ЖК и капается до заданного вами потолка.</p>
+      </div>
+      <div class="card step">
+        <div class="n serif">3</div>
+        <h3>Идёт к вам</h3>
+        <p class="small">Достиг цели — получает именной сертификат. Верифицированный, регион-таргетированный, мотивированный покупатель приходит в ваш шоурум.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="band">
+      <h2>Ключевое условие</h2>
+      <div class="huge">Скидку и комиссию вы платите <span class="green">только когда сделка закрылась.</span> Нет продажи — нет расхода. Ваш риск ≈ 0.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Экономика одной сделки</h2>
+    <p class="small" style="max-width:560px">Регион-пример: студия/однушка, средний чек 3,5 млн ₽, валовая маржа застройщика ~22%.</p>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <tr><th>Статья</th><th style="text-align:right">Сумма</th></tr>
+        <tr><td>Средний чек квартиры</td><td class="num">3 500 000 ₽</td></tr>
+        <tr><td>Валовая маржа (~22%)</td><td class="num">770 000 ₽</td></tr>
+        <tr><td>Игровая скидка покупателю <span class="small">(из маржи, при сделке)</span></td><td class="num">−150 000 ₽</td></tr>
+        <tr><td>Комиссия платформы <span class="small">(за закрытую сделку)</span></td><td class="num">−50 000 ₽</td></tr>
+        <tr class="total"><td>Маржа после привлечения</td><td class="num">570 000 ₽</td></tr>
+      </table>
+    </div>
+    <p class="cap">Итоговый расход на привлечение — 200 000 ₽, и только по факту продажи. Скидка работает ещё и как стимул: покупатель мотивирован закрыть сделку, пока сертификат действует.</p>
+  </section>
+
+  <section>
+    <h2>Качество лида против классики</h2>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <tr><th>Канал</th><th>Когда платите</th><th>Лид</th></tr>
+        <tr><td>Контекст / таргет</td><td>всегда, за клики</td><td><span class="pill cold">холодный</span></td></tr>
+        <tr><td>Агрегаторы (Циан, Авито)</td><td>за лиды</td><td><span class="pill warm">тёплый</span></td></tr>
+        <tr><td><b>Мой Двор</b></td><td>только за сделку</td><td><span class="pill hot">горячий · играл 3 мес</span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Воронка · на 10 000 установок</h2>
+    <div class="grid2" style="align-items:center">
+      <div class="funnel">
+        <div class="fr"><div class="fbar" style="width:100%">Установки</div><span class="val">10 000</span></div>
+        <div class="fr"><div class="fbar" style="width:70%">Активны на 7-й день</div><span class="val">2 500</span></div>
+        <div class="fr"><div class="fbar" style="width:40%">Дошли до сертификата</div><span class="val">300</span></div>
+        <div class="fr"><div class="fbar" style="width:26%">Визит в шоурум</div><span class="val">120</span></div>
+        <div class="fr"><div class="fbar" style="width:16%;background:var(--green)">Сделка</div><span class="val">~10</span></div>
+      </div>
+      <div>
+        <p class="lead" style="color:var(--ink)">~10 продаж с каждых 10 000 установок.</p>
+        <p class="small">Трафик — вирусный: реферальная механика Telegram («приведи друга — оба получают бонус к скидке») удерживает стоимость установки низкой. Каждый сертификат — это тёплый лид, даже если сделка ещё зреет.</p>
+        <p class="cap">Цифры иллюстративные, калибруются на пилоте.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Что нужно от вас для пилота</h2>
+    <div class="grid2">
+      <div class="card">
+        <ul class="clean small">
+          <li>Один ЖК и фонд скидки (потолок на квартиру — вы задаёте).</li>
+          <li>Договор: сертификат = скидка от застройщика по программе лояльности (не приз, не лотерея).</li>
+          <li>Контакт менеджера для брони по входящим сертификатам.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px">Что делаем мы</h3>
+        <ul class="clean small">
+          <li>Запуск и продвижение мини-приложения в Telegram.</li>
+          <li>Верификация игроков (реальный человек, регион, интерес).</li>
+          <li>Передача горячих сертификатов и аналитика воронки.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-top:0">
+    <div class="cta">
+      <h2 style="color:var(--gold)">Пилот</h2>
+      <h3>Запустим в вашем ЖК за 4–6 недель</h3>
+      <p class="small" style="max-width:460px;margin:6px auto 0">Один жилой комплекс, ограниченный фонд скидок, полная воронка и отчёт. Платите только за сделки.</p>
+      <a class="btn" href="#">Обсудить пилот</a>
+    </div>
+  </section>
+
+</div>
+
+<footer class="page">Мой Двор · Telegram Mini App · демо-концепт · все цифры иллюстративны и требуют калибровки на пилоте</footer>
